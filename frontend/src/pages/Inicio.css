@@ -1,0 +1,601 @@
+/* Landing page da MetaLab — responsiva para desktop, tablet e celular. */
+.landing-metalab {
+  --landing-bg: #261833;
+  --landing-panel: rgba(48, 34, 60, 0.88);
+  --landing-gold: #febd38;
+  --landing-gold-light: #ffcf70;
+  --landing-text: #fff;
+  --landing-muted: #d3c8e2;
+  --landing-line: rgba(211, 200, 226, 0.18);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--landing-text);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(131, 105, 179, 0.22), transparent 38%),
+    radial-gradient(ellipse at 88% 72%, rgba(254, 189, 56, 0.10), transparent 32%),
+    linear-gradient(135deg, #21142d 0%, #2b1b3b 52%, #21162e 100%);
+}
+
+.landing-metalab::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url('../assets/marca/doodles-escuro.svg');
+  background-repeat: repeat;
+  background-size: 34rem;
+}
+
+.landing-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, calc(100% - clamp(2rem, 7vw, 7rem)));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+}
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(76px, 10vh, 104px);
+  border-bottom: 1px solid var(--landing-line);
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.landing-brand img {
+  display: block;
+  width: clamp(150px, 18vw, 205px);
+  max-height: 54px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.landing-header-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(254, 189, 56, 0.55);
+  border-radius: 999px;
+  color: var(--landing-gold-light);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.landing-header-access svg,
+.landing-login-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease;
+}
+
+.landing-header-access:hover {
+  color: var(--landing-bg);
+  background: var(--landing-gold);
+  transform: translateY(-1px);
+}
+
+.landing-header-access:hover svg,
+.landing-login-button:hover svg {
+  transform: translateX(3px);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  flex: 1;
+  padding-block: clamp(3rem, 8vh, 6.5rem);
+}
+
+.landing-intro {
+  min-width: 0;
+  max-width: 710px;
+}
+
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.2rem, 3vh, 2rem);
+  color: var(--landing-gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+.landing-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--landing-gold);
+  box-shadow: 0 0 16px rgba(254, 189, 56, 0.8);
+}
+
+.landing-intro h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--fonte-titulo, 'Montserrat', sans-serif);
+  font-size: clamp(2.5rem, 5.2vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.landing-intro h1 span {
+  display: block;
+  color: var(--landing-gold);
+}
+
+.landing-description {
+  max-width: 630px;
+  margin-top: clamp(1.2rem, 2.5vh, 1.7rem);
+  color: var(--landing-muted);
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.85;
+}
+
+.landing-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.8vw, 1.5rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+
+.landing-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--landing-line);
+}
+
+.landing-feature-number {
+  flex: 0 0 auto;
+  color: var(--landing-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.landing-feature h2 {
+  margin: 0;
+  color: var(--landing-text);
+  font-size: clamp(0.77rem, 1vw, 0.92rem);
+  font-weight: 700;
+}
+
+.landing-feature p {
+  margin-top: 0.3rem;
+  color: var(--landing-muted);
+  font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+  line-height: 1.55;
+}
+
+.landing-access-card {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgba(211, 200, 226, 0.2);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(66, 47, 80, 0.96), rgba(42, 29, 55, 0.96));
+  box-shadow:
+    0 28px 80px rgba(8, 4, 15, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.landing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.landing-card-label {
+  color: var(--landing-gold-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.landing-card-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--landing-line);
+  border-radius: 12px;
+  color: var(--landing-gold);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.landing-card-mark svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.landing-card-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-top: clamp(1.7rem, 4vh, 2.5rem);
+  border-radius: 17px;
+  color: var(--landing-bg);
+  background: var(--landing-gold);
+  box-shadow: 0 10px 28px rgba(254, 189, 56, 0.18);
+}
+
+.landing-card-icon span {
+  font-family: var(--fonte-titulo, 'Montserrat', sans-serif);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.landing-access-card h2 {
+  margin-top: 1.4rem;
+  color: var(--landing-text);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.landing-card-description {
+  margin-top: 0.75rem;
+  color: var(--landing-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.landing-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 1.7rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--landing-gold);
+  border-radius: 12px;
+  color: var(--landing-bg);
+  background: var(--landing-gold);
+  font-size: 0.94rem;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(254, 189, 56, 0.14);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.landing-login-button:hover {
+  transform: translateY(-2px);
+  background: var(--landing-gold-light);
+  box-shadow: 0 14px 32px rgba(254, 189, 56, 0.22);
+}
+
+.landing-card-footnote {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.3rem;
+  color: var(--landing-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.landing-footnote-line {
+  width: 18px;
+  height: 1px;
+  flex: 0 0 18px;
+  background: var(--landing-gold);
+}
+
+.landing-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--landing-line);
+}
+
+.landing-footer-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.landing-footer-about strong {
+  color: var(--landing-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.landing-footer-about span {
+  color: var(--landing-muted);
+  font-size: 0.7rem;
+}
+
+.landing-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.landing-social-title {
+  color: var(--landing-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.landing-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.landing-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--landing-line);
+  border-radius: 9px;
+  color: var(--landing-text);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.landing-social-links a:hover {
+  border-color: rgba(254, 189, 56, 0.65);
+  color: var(--landing-gold-light);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.landing-social-links svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  color: currentColor;
+}
+
+.landing-social-links a:nth-child(2) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.landing-social-links .instagram-ponto {
+  fill: currentColor;
+  stroke: none;
+}
+
+.landing-copyright {
+  justify-self: end;
+  color: rgba(211, 200, 226, 0.7);
+  font-size: 0.66rem;
+  text-align: right;
+}
+
+/* Tablets e telas menores: conteúdo em uma coluna, sem apertar o cartão. */
+@media (max-width: 900px) {
+  .landing-shell {
+    width: min(720px, calc(100% - 3rem));
+  }
+
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.7rem;
+    padding-block: clamp(2.8rem, 7vh, 4.5rem);
+  }
+
+  .landing-intro {
+    max-width: 720px;
+  }
+
+  .landing-access-card {
+    justify-self: start;
+    max-width: 560px;
+  }
+
+  .landing-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 1rem;
+  }
+
+  .landing-footer-social {
+    justify-self: end;
+  }
+
+  .landing-copyright {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* Celulares: botões ocupam a largura disponível e os textos quebram naturalmente. */
+@media (max-width: 560px) {
+  .landing-shell {
+    width: calc(100% - 2rem);
+  }
+
+  .landing-header {
+    min-height: 74px;
+  }
+
+  .landing-brand img {
+    width: clamp(128px, 38vw, 160px);
+    max-height: 42px;
+  }
+
+  .landing-header-access {
+    min-height: 40px;
+    gap: 0.45rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.73rem;
+  }
+
+  .landing-header-access svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .landing-hero {
+    gap: 2rem;
+    padding-block: 2.6rem 2.8rem;
+  }
+
+  .landing-eyebrow {
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.59rem;
+    letter-spacing: 0.12em;
+  }
+
+  .landing-intro h1 {
+    font-size: clamp(2.25rem, 10.5vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  .landing-description {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .landing-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin-top: 1.7rem;
+  }
+
+  .landing-feature {
+    gap: 0.85rem;
+    padding-top: 0.7rem;
+  }
+
+  .landing-feature h2 {
+    font-size: 0.84rem;
+  }
+
+  .landing-feature p {
+    font-size: 0.75rem;
+  }
+
+  .landing-access-card {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .landing-card-icon {
+    width: 50px;
+    height: 50px;
+    margin-top: 1.4rem;
+    border-radius: 14px;
+  }
+
+  .landing-access-card h2 {
+    margin-top: 1.1rem;
+    font-size: 1.45rem;
+  }
+
+  .landing-card-description {
+    font-size: 0.84rem;
+  }
+
+  .landing-login-button {
+    min-height: 54px;
+    margin-top: 1.35rem;
+  }
+
+  .landing-footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1.1rem;
+    padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .landing-footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    justify-self: start;
+  }
+
+  .landing-social-links {
+    flex-wrap: wrap;
+  }
+
+  .landing-copyright {
+    grid-column: auto;
+    font-size: 0.64rem;
+  }
+}
+
+/* Em telas baixas, reduz os respiros sem fixar a altura nem cortar conteúdo. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .landing-hero {
+    padding-block: 2.2rem;
+  }
+
+  .landing-card-icon {
+    margin-top: 1.4rem;
+  }
+
+  .landing-feature-grid {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-header-access,
+  .landing-header-access svg,
+  .landing-login-button,
+  .landing-login-button svg,
+  .landing-social-links a {
+    transition: none;
+  }
+}
