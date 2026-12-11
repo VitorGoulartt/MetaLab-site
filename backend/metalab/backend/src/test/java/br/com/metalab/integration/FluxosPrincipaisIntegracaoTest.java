@@ -202,7 +202,7 @@ class FluxosPrincipaisIntegracaoTest {
     }
 
     @Test
-    void entregaWebhookComSucessoEAtualizaEstadoDaFila() {
+    void entregaWebhookComSucessoEAtualizaEstadoDaFila() throws Exception {
         Instant agora = Instant.now();
         String slug = "campanha-webhook";
         campanhas.criar(new CampanhaRequest(
@@ -261,7 +261,7 @@ class FluxosPrincipaisIntegracaoTest {
     }
 
     @Test
-    void erroNoDestinoReagendaWebhookComBackoff() {
+    void erroNoDestinoReagendaWebhookComBackoff() throws Exception {
         webhooks.criar(new WebhookCriacaoRequest(
                 "Destino indisponível",
                 "https://hooks.example.com/falha",
