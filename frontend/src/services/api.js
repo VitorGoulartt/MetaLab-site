@@ -120,3 +120,18 @@ export const alterarStatusUsuario = (id, ativo) =>
     method: 'PATCH',
     body: JSON.stringify({ ativo }),
   });
+
+// Painel: integrações e webhooks
+export const listarWebhooks = () => chamar('/api/admin/webhooks');
+
+export const criarWebhook = (dados) =>
+  chamar('/api/admin/webhooks', {
+    method: 'POST',
+    body: JSON.stringify(dados),
+  });
+
+export const alterarStatusWebhook = (id, ativo) =>
+  chamar('/api/admin/webhooks/' + id + '/status', {
+    method: 'PATCH',
+    body: JSON.stringify({ ativo }),
+  });
