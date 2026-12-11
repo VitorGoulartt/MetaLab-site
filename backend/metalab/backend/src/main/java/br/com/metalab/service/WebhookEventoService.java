@@ -1,6 +1,8 @@
 package br.com.metalab.service;
 
+import br.com.metalab.model.Ganhador;
 import br.com.metalab.model.Participacao;
+import br.com.metalab.model.Sorteio;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.sql.Timestamp;
@@ -13,11 +15,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Grava o evento na mesma transação do cadastro (outbox transacional). */
+/** Grava eventos na mesma transação do cadastro/sorteio (outbox transacional). */
 @Service
 public class WebhookEventoService {
-
-    private static final String EVENTO_PARTICIPACAO_CRIADA = "participacao.criada";
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
@@ -31,11 +31,43 @@ public class WebhookEventoService {
 
     @Transactional
     public void publicarParticipacaoCriada(Participacao participacao) {
+        Map<String, Object> dados = Map.of(
+                "participacaoId", participacao.getId(),
+                "campanhaId", participacao.getCampanha().getId(),
+                "campanhaSlug", participacao.getCampanha().getSlug(),
+                "campanhaNome", participacao.getCampanha().getNome()
+        );
+        publicar("participacao.criada", dados);
+    }
+
+    @Transactional
+    public void publicarSorteioRealizado(Sorteio sorteio, List<Ganhador> ganhadores) {
+        List<Map<String, Object>> resultado = ganhadores.stream()
+                .map(ganhador -> Map.<String, Object>of(
+                        "posicao", ganhador.getPosicao(),
+                        "participacaoId", ganhador.getParticipacao().getId()
+                ))
+                .toList();
+
+        Map<String, Object> dados = Map.of(
+                "sorteioId", sorteio.getId(),
+                "numero", sorteio.getNumero(),
+                "premio", sorteio.getPremio(),
+                "quantidadeGanhadores", sorteio.getQuantidadeGanhadores(),
+                "campanhaId", sorteio.getCampanha().getId(),
+                "campanhaSlug", sorteio.getCampanha().getSlug(),
+                "campanhaNome", sorteio.getCampanha().getNome(),
+                "ganhadores", resultado
+        );
+        publicar("sorteio.realizado", dados);
+    }
+
+    private void publicar(String evento, Map<String, Object> dados) {
         List<Long> destinos = jdbc.query("""
                 SELECT id FROM webhooks
                 WHERE ativo = TRUE
                   AND (',' || replace(eventos, ' ', '') || ',') LIKE ?
-                """, (rs, row) -> rs.getLong("id"), "%," + EVENTO_PARTICIPACAO_CRIADA + ",%");
+                """, (rs, row) -> rs.getLong("id"), "%," + evento + ",%");
 
         if (destinos.isEmpty()) return;
 
@@ -43,14 +75,9 @@ public class WebhookEventoService {
         UUID eventId = UUID.randomUUID();
         Map<String, Object> payload = Map.of(
                 "id", eventId.toString(),
-                "evento", EVENTO_PARTICIPACAO_CRIADA,
+                "evento", evento,
                 "ocorridoEm", agora.toString(),
-                "dados", Map.of(
-                        "participacaoId", participacao.getId(),
-                        "campanhaId", participacao.getCampanha().getId(),
-                        "campanhaSlug", participacao.getCampanha().getSlug(),
-                        "campanhaNome", participacao.getCampanha().getNome()
-                )
+                "dados", dados
         );
 
         final String json;
@@ -67,7 +94,7 @@ public class WebhookEventoService {
                     VALUES (?, ?, ?, CAST(? AS jsonb), 'PENDENTE', 0, ?, ?)
                     """,
                     webhookId,
-                    EVENTO_PARTICIPACAO_CRIADA,
+                    evento,
                     eventId,
                     json,
                     Timestamp.from(agora),
