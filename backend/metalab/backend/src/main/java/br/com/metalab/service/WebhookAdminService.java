@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class WebhookAdminService {
 
-    private static final Set<String> EVENTOS_SUPORTADOS = Set.of("participacao.criada");
+    private static final Set<String> EVENTOS_SUPORTADOS = Set.of("participacao.criada", "sorteio.realizado");
     private final JdbcTemplate jdbc;
     private final WebhookCriptografiaService criptografia;
     private final Clock clock;
@@ -130,7 +130,7 @@ public class WebhookAdminService {
                 .toList();
         if (eventos.isEmpty() || eventos.stream().anyMatch(e -> !EVENTOS_SUPORTADOS.contains(e))) {
             throw new ApiException(HttpStatus.BAD_REQUEST,
-                    "Evento não suportado. Evento disponível: participacao.criada.");
+                    "Evento não suportado. Eventos disponíveis: participacao.criada e sorteio.realizado.");
         }
         return eventos;
     }
