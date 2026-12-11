@@ -40,4 +40,4 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Run unit and PostgreSQL integration tests
-        run: ./mvnw -B -f backend/metalab/backend/pom.xml verify
+        run: cd backend/metalab/backend && ./mvnw -B verify
