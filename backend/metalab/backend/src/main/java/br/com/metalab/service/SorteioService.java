@@ -21,6 +21,7 @@ public class SorteioService {
     private final SorteioRepository sorteioRepository;
     private final GanhadorRepository ganhadorRepository;
     private final Clock clock;
+    private final WebhookEventoService webhookEventos;
     private final SecureRandom random = new SecureRandom();
 
     public SorteioService(
@@ -29,7 +30,8 @@ public class SorteioService {
         ParticipacaoRepository participacaoRepository,
         SorteioRepository sorteioRepository,
         GanhadorRepository ganhadorRepository,
-        Clock clock
+        Clock clock,
+        WebhookEventoService webhookEventos
     ) {
         this.campanhaRepository = campanhaRepository;
         this.administradorRepository = administradorRepository;
@@ -37,6 +39,7 @@ public class SorteioService {
         this.sorteioRepository = sorteioRepository;
         this.ganhadorRepository = ganhadorRepository;
         this.clock = clock;
+        this.webhookEventos = webhookEventos;
     }
 
     @Transactional
@@ -120,7 +123,9 @@ public class SorteioService {
             snapshot
         );
 
-        return sorteioRepository.save(sorteio);
+        Sorteio finalizado = sorteioRepository.save(sorteio);
+        webhookEventos.publicarSorteioRealizado(finalizado, ganhadores);
+        return finalizado;
     }
 
     private Integer proximoNumero(Long campanhaId) {
