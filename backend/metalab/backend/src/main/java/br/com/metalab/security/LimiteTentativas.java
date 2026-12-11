@@ -16,15 +16,16 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * Limita 5 falhas de login em 15 minutos por combinação de e-mail e IP.
- * O bucket fica no PostgreSQL, então continua válido após reinícios do serviço
- * e é compartilhado entre instâncias da aplicação.
+ * Contadores compartilhados no PostgreSQL. A chave armazenada é um SHA-256,
+ * nunca o e-mail ou endereço IP original.
  */
 @Component
 public class LimiteTentativas {
 
-    private static final int MAXIMO = 5;
-    private static final Duration JANELA = Duration.ofMinutes(15);
+    private static final int MAXIMO_LOGIN = 5;
+    private static final Duration JANELA_LOGIN = Duration.ofMinutes(15);
+    private static final int MAXIMO_CADASTROS = 120;
+    private static final Duration JANELA_CADASTROS = Duration.ofMinutes(10);
 
     private final JdbcTemplate jdbc;
     private final Clock clock;
@@ -35,9 +36,33 @@ public class LimiteTentativas {
     }
 
     public void verificar(String chave) {
+        verificarLimite(chave, MAXIMO_LOGIN, JANELA_LOGIN,
+                "Muitas tentativas. Aguarde alguns minutos e tente de novo.");
+    }
+
+    public void registrarFalha(String chave) {
+        incrementar(chave, JANELA_LOGIN);
+    }
+
+    public void limpar(String chave) {
+        jdbc.update("DELETE FROM rate_limit_tentativas WHERE chave_hash = ?", hashChave(chave));
+    }
+
+    /** Protege a rota pública de inscrição contra rajadas vindas do mesmo IP. */
+    public void verificarCadastro(String ip) {
+        String chave = "cadastro-publico|" + ip;
+        verificarLimite(chave, MAXIMO_CADASTROS, JANELA_CADASTROS,
+                "Muitas tentativas de inscrição deste endereço. Aguarde alguns minutos.");
+    }
+
+    /** Conta inclusive tentativas que falharam no CAPTCHA, antes de consultar o banco. */
+    public void registrarCadastro(String ip) {
+        incrementar("cadastro-publico|" + ip, JANELA_CADASTROS);
+    }
+
+    private void verificarLimite(String chave, int maximo, Duration janela, String mensagem) {
         String hash = hashChave(chave);
         Instant agora = Instant.now(clock);
-
         List<Registro> registros = jdbc.query("""
                 SELECT falhas, inicio_em
                 FROM rate_limit_tentativas
@@ -48,18 +73,17 @@ public class LimiteTentativas {
 
         if (!registros.isEmpty()) {
             Registro registro = registros.get(0);
-            if (registro.falhas() >= MAXIMO && agora.isBefore(registro.inicio().plus(JANELA))) {
-                throw new ApiException(HttpStatus.TOO_MANY_REQUESTS,
-                        "Muitas tentativas. Aguarde alguns minutos e tente de novo.");
+            if (registro.falhas() >= maximo && agora.isBefore(registro.inicio().plus(janela))) {
+                throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, mensagem);
             }
         }
     }
 
-    /** Upsert atômico: duas requisições simultâneas não perdem incrementos. */
-    public void registrarFalha(String chave) {
+    /** Upsert atômico: requisições simultâneas não perdem incrementos. */
+    private void incrementar(String chave, Duration janela) {
         Instant agora = Instant.now(clock);
         Timestamp agoraSql = Timestamp.from(agora);
-        Timestamp limiteJanela = Timestamp.from(agora.minus(JANELA));
+        Timestamp limiteJanela = Timestamp.from(agora.minus(janela));
 
         jdbc.update("""
                 INSERT INTO rate_limit_tentativas (chave_hash, falhas, inicio_em)
@@ -75,10 +99,6 @@ public class LimiteTentativas {
                 END
                 """,
                 hashChave(chave), agoraSql, limiteJanela, limiteJanela);
-    }
-
-    public void limpar(String chave) {
-        jdbc.update("DELETE FROM rate_limit_tentativas WHERE chave_hash = ?", hashChave(chave));
     }
 
     @Scheduled(fixedDelayString = "${metalab.rate-limit.limpeza-ms:3600000}")
