@@ -247,17 +247,44 @@ class FluxosPrincipaisIntegracaoTest {
     }
 
     @Test
-    void rateLimitDeCadastroCompartilhaContadorNoPostgres() {
-        String ip = "198.51.100.42";
+    void cadastroPublicoBloqueiaExcessoPorIpMesmoQuandoCaptchaFalha() throws Exception {
+        RequestPostProcessor mesmoIp = request -> {
+            request.setRemoteAddr("198.51.100.42");
+            return request;
+        };
+        when(captcha.verificar(anyString(), anyString())).thenReturn(false);
+
+        String corpo = """
+                {
+                  "nome":"Maria da Silva",
+                  "email":"maria@example.com",
+                  "telefone":"61999999999",
+                  "cpf":"52998224725",
+                  "faixaEtaria":"ADULTO",
+                  "responsavelNome":null,
+                  "aceite":true,
+                  "captchaToken":"captcha-invalido"
+                }
+                """;
+
         for (int i = 0; i < 120; i++) {
-            limite.registrarCadastro(ip);
+            mockMvc.perform(post("/api/campanhas/campanha-rate-limit/participacoes")
+                            .with(mesmoIp)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(corpo))
+                    .andExpect(status().isBadRequest());
         }
 
-        assertThrows(ApiException.class, () -> limite.verificarCadastro(ip));
-        Integer buckets = jdbc.queryForObject(
-                "SELECT COUNT(*) FROM rate_limit_tentativas",
+        mockMvc.perform(post("/api/campanhas/campanha-rate-limit/participacoes")
+                        .with(mesmoIp)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(corpo))
+                .andExpect(status().isTooManyRequests());
+
+        Integer falhas = jdbc.queryForObject(
+                "SELECT falhas FROM rate_limit_tentativas LIMIT 1",
                 Integer.class);
-        assertEquals(1, buckets);
+        assertEquals(120, falhas);
     }
 
     @Test
