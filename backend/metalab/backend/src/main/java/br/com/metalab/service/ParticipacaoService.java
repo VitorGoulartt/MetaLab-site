@@ -26,14 +26,17 @@ public class ParticipacaoService {
     private final ParticipacaoRepository participacoes;
     private final CpfService cpfService;
     private final Clock clock;
+    private final WebhookEventoService webhookEventos;
 
     public ParticipacaoService(CampanhaRepository campanhas, ClienteRepository clientes,
-                               ParticipacaoRepository participacoes, CpfService cpfService, Clock clock) {
+                               ParticipacaoRepository participacoes, CpfService cpfService, Clock clock,
+                               WebhookEventoService webhookEventos) {
         this.campanhas = campanhas;
         this.clientes = clientes;
         this.participacoes = participacoes;
         this.cpfService = cpfService;
         this.clock = clock;
+        this.webhookEventos = webhookEventos;
     }
 
     @Transactional
@@ -67,7 +70,9 @@ public class ParticipacaoService {
         }
 
         String responsavel = req.faixaEtaria() == FaixaEtaria.MENOR ? req.responsavelNome().trim() : null;
-        participacoes.saveAndFlush(new Participacao(cliente, campanha, req.faixaEtaria(), responsavel, agora));
+        Participacao nova = participacoes.saveAndFlush(
+                new Participacao(cliente, campanha, req.faixaEtaria(), responsavel, agora));
+        webhookEventos.publicarParticipacaoCriada(nova);
     }
 
     public static ApiException jaParticipa() {

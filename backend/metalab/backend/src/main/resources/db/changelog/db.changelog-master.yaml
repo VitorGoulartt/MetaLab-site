@@ -2,3 +2,6 @@ databaseChangeLog:
   - include:
       file: changes/001-schema-inicial.sql
       relativeToChangelogFile: true
+  - include:
+      file: changes/002-rate-limit-e-indices.sql
+      relativeToChangelogFile: true
