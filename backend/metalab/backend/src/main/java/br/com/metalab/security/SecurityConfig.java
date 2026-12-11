@@ -48,6 +48,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/error").permitAll()
                        .requestMatchers("/api/auth/**").authenticated()
+                       .requestMatchers("/api/admin/webhooks/**").hasRole("ADMIN")
 
                             // Apenas ADMIN e OPERADOR podem executar sorteios.
                         .requestMatchers(HttpMethod.POST, "/api/admin/sorteios")
