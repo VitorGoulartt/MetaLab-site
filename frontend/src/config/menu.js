@@ -31,6 +31,12 @@ export const MENU = [
     perfis: ['ADMIN', 'OPERADOR'],
   },
   {
+    caminho: '/painel/webhooks',
+    rotulo: 'Webhooks',
+    descricao: 'Configurar destinos e eventos enviados para outros sistemas.',
+    perfis: ['ADMIN'],
+  },
+  {
     caminho: '/painel/usuarios',
     rotulo: 'Usuários',
     descricao: 'Cadastrar operadores e suporte.',
