@@ -32,6 +32,9 @@
   display: inline-flex;
   align-items: center;
   min-width: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ml-azul);
 }
 
 .inicio-marca img {
@@ -526,8 +529,11 @@
 }
 
 .inicio-rodape-marca img {
-  width: 132px;
-  max-height: 38px;
+  width: 148px;
+  max-height: 42px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--ml-azul);
   object-fit: contain;
   object-position: left center;
 }
