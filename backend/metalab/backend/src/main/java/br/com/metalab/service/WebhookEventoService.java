@@ -3,8 +3,8 @@ package br.com.metalab.service;
 import br.com.metalab.model.Ganhador;
 import br.com.metalab.model.Participacao;
 import br.com.metalab.model.Sorteio;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Instant;
@@ -20,10 +20,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class WebhookEventoService {
 
     private final JdbcTemplate jdbc;
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
     private final Clock clock;
 
-    public WebhookEventoService(JdbcTemplate jdbc, ObjectMapper mapper, Clock clock) {
+    public WebhookEventoService(JdbcTemplate jdbc, JsonMapper mapper, Clock clock) {
         this.jdbc = jdbc;
         this.mapper = mapper;
         this.clock = clock;
@@ -83,7 +83,7 @@ public class WebhookEventoService {
         final String json;
         try {
             json = mapper.writeValueAsString(payload);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Não foi possível serializar o evento de webhook.", e);
         }
 
