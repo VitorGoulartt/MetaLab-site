@@ -1,0 +1,491 @@
+.webhooks-pagina {
+  width: 100%;
+  color: #142b4a;
+}
+
+.webhooks-cabecalho,
+.webhooks-secao-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.webhooks-cabecalho {
+  margin-bottom: 28px;
+}
+
+.webhooks-sobrelinha {
+  margin-bottom: 7px;
+  color: #9a7414;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.webhooks-pagina .intro {
+  margin-top: 8px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.webhooks-total {
+  display: grid;
+  min-width: 128px;
+  padding: 13px 17px;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.webhooks-total strong {
+  color: #142b4a;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.webhooks-total span {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.webhooks-alerta {
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.webhooks-alerta.erro {
+  border: 1px solid #f2b8b5;
+  background: #fff1f0;
+  color: #a12622;
+}
+
+.webhooks-alerta.sucesso {
+  border: 1px solid #b7dfc0;
+  background: #eaf6ed;
+  color: #176b36;
+}
+
+.webhooks-formulario-card,
+.webhooks-lista {
+  margin-bottom: 24px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 43, 74, 0.045);
+}
+
+.webhooks-secao-titulo {
+  margin-bottom: 20px;
+}
+
+.webhooks-secao-titulo h2 {
+  color: #142b4a;
+  font-size: 1.32rem;
+  line-height: 1.25;
+}
+
+.webhooks-etiqueta-segura {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #fff6d8;
+  color: #80600b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.webhooks-formulario {
+  display: grid;
+  gap: 17px;
+}
+
+.webhooks-campo {
+  display: grid;
+  gap: 7px;
+  color: #253b57;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.webhooks-campo input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #142b4a;
+  font: inherit;
+  font-weight: 500;
+}
+
+.webhooks-campo input:focus {
+  border-color: #d5a91e;
+  outline: 3px solid rgba(242, 194, 48, 0.2);
+}
+
+.webhooks-campo small {
+  color: #718096;
+  font-size: 0.73rem;
+  font-weight: 400;
+}
+
+.webhooks-eventos {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+}
+
+.webhooks-eventos legend {
+  padding: 0 6px;
+  color: #253b57;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.webhooks-evento-opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid #e8edf3;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.webhooks-evento-opcao input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-top: 2px;
+  accent-color: #142b4a;
+}
+
+.webhooks-evento-opcao span {
+  display: grid;
+  gap: 4px;
+}
+
+.webhooks-evento-opcao strong {
+  color: #142b4a;
+  font-size: 0.85rem;
+}
+
+.webhooks-evento-opcao small {
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.webhooks-evento-opcao code,
+.webhooks-eventos-lista code {
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #f1f4f8;
+  color: #425873;
+  font-size: 0.67rem;
+}
+
+.webhooks-formulario-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.webhooks-formulario-rodape p {
+  max-width: 460px;
+  color: #718096;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.webhooks-botao-principal,
+.webhooks-botao-secundario,
+.webhooks-atualizar,
+.webhooks-botao-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+.webhooks-botao-principal {
+  border: 1px solid #142b4a;
+  background: #142b4a;
+  color: #fff;
+}
+
+.webhooks-botao-principal:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #0d2038;
+}
+
+.webhooks-botao-secundario,
+.webhooks-atualizar {
+  border: 1px solid #ccd5df;
+  background: #fff;
+  color: #253b57;
+}
+
+.webhooks-botao-secundario:hover,
+.webhooks-atualizar:hover:not(:disabled) {
+  background: #f4f7fa;
+}
+
+.webhooks-botao-principal:disabled,
+.webhooks-atualizar:disabled,
+.webhooks-botao-status:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.webhooks-atualizar {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: 0.74rem;
+}
+
+.webhooks-lista-itens {
+  display: grid;
+  gap: 11px;
+}
+
+.webhooks-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px;
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.webhooks-item-principal {
+  min-width: 0;
+}
+
+.webhooks-item-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.webhooks-item-titulo h3 {
+  color: #142b4a;
+  font-size: 0.97rem;
+}
+
+.webhooks-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.webhooks-status.ativo {
+  background: #e7f5eb;
+  color: #18733b;
+}
+
+.webhooks-status.inativo {
+  background: #f1f3f5;
+  color: #64748b;
+}
+
+.webhooks-url {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.webhooks-eventos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.webhooks-criado {
+  display: block;
+  margin-top: 10px;
+  color: #8a96a5;
+  font-size: 0.68rem;
+}
+
+.webhooks-botao-status {
+  flex: 0 0 auto;
+  min-height: 36px;
+  border: 1px solid #d5dee8;
+  background: #fff;
+  color: #253b57;
+  font-size: 0.74rem;
+}
+
+.webhooks-botao-status.ativar {
+  border-color: #c6dfce;
+  color: #176b36;
+}
+
+.webhooks-botao-status.desativar {
+  border-color: #e8c8c5;
+  color: #a12622;
+}
+
+.webhooks-vazio {
+  display: grid;
+  gap: 7px;
+  padding: 28px 16px;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.webhooks-vazio strong {
+  color: #142b4a;
+  font-size: 0.95rem;
+}
+
+.webhooks-nota {
+  padding: 17px 19px;
+  border-left: 3px solid #f2c230;
+  border-radius: 0 9px 9px 0;
+  background: #f4f7fa;
+}
+
+.webhooks-nota strong {
+  color: #142b4a;
+  font-size: 0.83rem;
+}
+
+.webhooks-nota p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.webhooks-nota code {
+  color: #253b57;
+  font-weight: 800;
+}
+
+.webhooks-segredo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 21px;
+  border: 1px solid #e8d68f;
+  border-radius: 12px;
+  background: #fffaf0;
+}
+
+.webhooks-segredo h2 {
+  color: #142b4a;
+  font-size: 1.2rem;
+}
+
+.webhooks-segredo p:not(.webhooks-sobrelinha) {
+  max-width: 680px;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.webhooks-segredo-valor {
+  display: block;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid #e3d6ad;
+  border-radius: 8px;
+  background: #fff;
+  color: #142b4a;
+  font-size: 0.83rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.webhooks-segredo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.webhooks-segredo-icone {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2c230;
+  color: #142b4a;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+@media (max-width: 650px) {
+  .webhooks-cabecalho,
+  .webhooks-formulario-rodape,
+  .webhooks-item,
+  .webhooks-secao-titulo {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .webhooks-total {
+    width: fit-content;
+    min-width: 130px;
+  }
+
+  .webhooks-formulario-rodape .webhooks-botao-principal {
+    width: 100%;
+  }
+
+  .webhooks-item {
+    gap: 13px;
+  }
+
+  .webhooks-botao-status {
+    width: 100%;
+  }
+
+  .webhooks-secao-titulo {
+    gap: 12px;
+  }
+
+  .webhooks-atualizar {
+    width: fit-content;
+  }
+
+  .webhooks-segredo {
+    padding: 17px;
+  }
+}

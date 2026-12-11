@@ -14,6 +14,7 @@ import SorteioPublico from './pages/sorteio/SorteioPublico.jsx';
 import Sorteios from './pages/painel/Sorteios.jsx';
 import Participantes from './pages/painel/Participantes.jsx';
 import Usuarios from './pages/painel/Usuarios.jsx';
+import Webhooks from './pages/painel/Webhooks.jsx';
 
 
 function AreaPainel() {
@@ -56,6 +57,7 @@ export default function App() {
             <Route element={<RotaProtegida perfis={['ADMIN']} />}>
               <Route path="campanhas" element={<Campanhas />} />
               <Route path="usuarios" element={<Usuarios />} />
+              <Route path="webhooks" element={<Webhooks />} />
             </Route>
 
             <Route element={<RotaProtegida perfis={['ADMIN', 'OPERADOR', 'SUPORTE']} />}>
