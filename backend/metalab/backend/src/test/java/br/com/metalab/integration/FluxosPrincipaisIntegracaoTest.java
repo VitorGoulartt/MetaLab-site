@@ -78,6 +78,7 @@ class FluxosPrincipaisIntegracaoTest {
     @Autowired CampanhaService campanhas;
     @Autowired WebhookAdminService webhooks;
     @Autowired WebhookFilaService fila;
+    @Autowired br.com.metalab.service.SorteioService sorteios;
     @Autowired br.com.metalab.service.WebhookCriptografiaService webhookCriptografia;
 
     @MockitoBean CaptchaService captcha;
