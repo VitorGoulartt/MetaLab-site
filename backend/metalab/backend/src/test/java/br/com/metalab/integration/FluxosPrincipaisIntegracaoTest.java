@@ -3,6 +3,7 @@ package br.com.metalab.integration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
@@ -27,9 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
@@ -79,9 +78,10 @@ class FluxosPrincipaisIntegracaoTest {
     @Autowired CampanhaService campanhas;
     @Autowired WebhookAdminService webhooks;
     @Autowired WebhookFilaService fila;
+    @Autowired br.com.metalab.service.WebhookCriptografiaService webhookCriptografia;
 
-    @MockBean CaptchaService captcha;
-    @MockBean WebhookHttpClient webhookHttp;
+    @MockitoBean CaptchaService captcha;
+    @MockitoBean WebhookHttpClient webhookHttp;
 
     @BeforeEach
     void limparDadosDeTeste() {
@@ -156,11 +156,16 @@ class FluxosPrincipaisIntegracaoTest {
                 CampanhaStatus.ATIVA,
                 null
         ));
-        webhooks.criar(new WebhookCriacaoRequest(
+        var webhookCriado = webhooks.criar(new WebhookCriacaoRequest(
                 "Destino de teste",
                 "https://hooks.example.com/metalab",
                 List.of("participacao.criada")
         ));
+        String segredoSalvo = jdbc.queryForObject(
+                "SELECT segredo_cifrado FROM webhooks WHERE id = ?", String.class, webhookCriado.id());
+        assertNotNull(segredoSalvo);
+        assertFalse(segredoSalvo.equals(webhookCriado.segredo()));
+        assertEquals(webhookCriado.segredo(), webhookCriptografia.decifrar(segredoSalvo));
 
         mockMvc.perform(post("/api/campanhas/{slug}/participacoes", slug)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -225,7 +230,7 @@ class FluxosPrincipaisIntegracaoTest {
 
         boolean processou = fila.processarProximo();
 
-        assertEquals(true, processou);
+        assertTrue(processou);
         String estado = jdbc.queryForObject(
                 "SELECT status FROM webhook_logs LIMIT 1",
                 String.class);
