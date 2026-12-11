@@ -21,7 +21,7 @@ public class WebhookCriptografiaService {
     private final SecureRandom random = new SecureRandom();
     private final SecretKeySpec chave;
 
-    public WebhookCriptografiaService(@Value("${metalab.cpf.chave}") String chaveBase64) {
+    public WebhookCriptografiaService(@Value("${metalab.webhook.chave}") String chaveBase64) {
         try {
             byte[] chaveBase = Base64.getDecoder().decode(chaveBase64.trim());
             byte[] contexto = "metalab:webhook-secret:v1".getBytes(StandardCharsets.UTF_8);
