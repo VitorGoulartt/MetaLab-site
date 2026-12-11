@@ -3,6 +3,7 @@ package br.com.metalab.integration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -17,6 +18,8 @@ import br.com.metalab.controller.WebhookCriacaoRequest;
 import br.com.metalab.model.CampanhaStatus;
 import br.com.metalab.service.CampanhaService;
 import br.com.metalab.service.CaptchaService;
+import br.com.metalab.security.LimiteTentativas;
+import br.com.metalab.service.ApiException;
 import br.com.metalab.service.WebhookAdminService;
 import br.com.metalab.service.WebhookFilaService;
 import br.com.metalab.service.WebhookHttpClient;
@@ -79,6 +82,7 @@ class FluxosPrincipaisIntegracaoTest {
     @Autowired WebhookAdminService webhooks;
     @Autowired WebhookFilaService fila;
     @Autowired br.com.metalab.service.SorteioService sorteios;
+    @Autowired LimiteTentativas limite;
     @Autowired br.com.metalab.service.WebhookCriptografiaService webhookCriptografia;
 
     @MockitoBean CaptchaService captcha;
@@ -241,4 +245,98 @@ class FluxosPrincipaisIntegracaoTest {
                 Integer.class);
         assertEquals(1, tentativas);
     }
+
+    @Test
+    void rateLimitDeCadastroCompartilhaContadorNoPostgres() {
+        String ip = "198.51.100.42";
+        for (int i = 0; i < 120; i++) {
+            limite.registrarCadastro(ip);
+        }
+
+        assertThrows(ApiException.class, () -> limite.verificarCadastro(ip));
+        Integer buckets = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM rate_limit_tentativas",
+                Integer.class);
+        assertEquals(1, buckets);
+    }
+
+    @Test
+    void erroNoDestinoReagendaWebhookComBackoff() {
+        webhooks.criar(new WebhookCriacaoRequest(
+                "Destino indisponível",
+                "https://hooks.example.com/falha",
+                List.of("participacao.criada")
+        ));
+        jdbc.update("""
+                INSERT INTO webhook_logs
+                    (webhook_id, evento, event_id, payload, status, tentativas, proxima_tentativa, criado_em)
+                SELECT id, 'participacao.criada', ?, CAST(? AS jsonb),
+                       'PENDENTE', 0, now(), now()
+                FROM webhooks
+                """,
+                UUID.randomUUID(),
+                "{\"evento\":\"participacao.criada\"}");
+
+        when(webhookHttp.enviar(anyString(), any(UUID.class), anyString(), anyString(), anyString()))
+                .thenReturn(503);
+
+        assertTrue(fila.processarProximo());
+        String estado = jdbc.queryForObject("SELECT status FROM webhook_logs LIMIT 1", String.class);
+        Integer tentativas = jdbc.queryForObject("SELECT tentativas FROM webhook_logs LIMIT 1", Integer.class);
+        assertEquals("PENDENTE", estado);
+        assertEquals(1, tentativas);
+        assertFalse(fila.processarProximo());
+    }
+
+    @Test
+    void sorteioConcluidoGeraEventoSemDadosPessoaisDosGanhadores() throws Exception {
+        Instant agora = Instant.now();
+        String slug = "campanha-sorteio-webhook";
+        campanhas.criar(new CampanhaRequest(
+                "Campanha Sorteio",
+                slug,
+                agora.minusSeconds(60),
+                agora.plusSeconds(3600),
+                CampanhaStatus.ATIVA,
+                null
+        ));
+        webhooks.criar(new WebhookCriacaoRequest(
+                "Destino de sorteios",
+                "https://hooks.example.com/sorteios",
+                List.of("sorteio.realizado")
+        ));
+
+        mockMvc.perform(post("/api/campanhas/{slug}/participacoes", slug)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "nome":"João de Souza",
+                                  "email":"joao@example.com",
+                                  "telefone":"61988887777",
+                                  "cpf":"52998224725",
+                                  "faixaEtaria":"ADULTO",
+                                  "responsavelNome":null,
+                                  "aceite":true,
+                                  "captchaToken":"captcha-ok"
+                                }
+                                """))
+                .andExpect(status().isCreated());
+
+        Long campanhaId = jdbc.queryForObject(
+                "SELECT id FROM campanhas WHERE slug = ?", Long.class, slug);
+        sorteios.executar(campanhaId, "Vale-presente", 1, ADMIN_EMAIL);
+
+        Integer quantidade = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM webhook_logs WHERE evento = 'sorteio.realizado'",
+                Integer.class);
+        assertEquals(1, quantidade);
+
+        String payload = jdbc.queryForObject(
+                "SELECT CAST(payload AS text) FROM webhook_logs WHERE evento = 'sorteio.realizado'",
+                String.class);
+        assertFalse(payload.contains("joao@example.com"));
+        assertFalse(payload.contains("52998224725"));
+        assertTrue(payload.contains("Vale-presente"));
+    }
+
 }
